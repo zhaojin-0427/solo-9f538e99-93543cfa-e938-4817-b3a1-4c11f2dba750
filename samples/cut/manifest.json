@@ -1,0 +1,22 @@
+{
+  "source_package": "good/good_dual_stack_200k.ownpkg",
+  "cut_cidr": "10.42.0.0/16",
+  "package": "cut_10_42_0_0_16.ownpkg",
+  "bytes": 31552,
+  "limit_bytes": 131072,
+  "within_limit": true,
+  "sha256": "59a7a17a976c7ad2ca6225070e68da09b13bde26174179ea59bae41f7979e132",
+  "cut_meta": {
+    "entries": 770,
+    "label_entries": 769,
+    "holes": 1,
+    "nodes": 1039,
+    "strings": 769,
+    "bytes": 31552,
+    "compressed": false,
+    "cut_cidr": "10.42.0.0/16",
+    "within_entries": 769,
+    "ancestor_anchor": "10.0.0.0/8"
+  },
+  "note": "Cut package keeps the longest ancestor anchor so in-subnet LPM results match the source exactly."
+}

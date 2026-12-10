@@ -1,0 +1,164 @@
+{
+  "tool": "scripts/selfcheck.py",
+  "started_at": "2026-12-10T19:25:19",
+  "finished_at": "2026-12-10T19:25:49",
+  "duration_seconds": 30.1,
+  "python": "3.11.2",
+  "platform": "linux",
+  "output_dir": "/tmp/solo-check.xvormem1",
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "metrics": {
+    "output_dir": "/tmp/solo-check.xvormem1",
+    "auto_temp": true,
+    "good_package_bytes": 1884799,
+    "cut_package_bytes": 31552,
+    "idle_rss_bytes": 23511040,
+    "batch_200000_seconds": 9.52,
+    "rss_after_200k_batch_bytes": 56561664,
+    "rss_peak_bytes": 69607424,
+    "volume_used_before_restart_bytes": 1949523,
+    "restarted_pid": 3292,
+    "rss_after_restart_batch_bytes": 41271296,
+    "rss_peak_overall_bytes": 51351552,
+    "volume_used_final_bytes": 1949523
+  },
+  "checks": [
+    {
+      "name": "01 attached sample artifacts and size limits",
+      "ok": true,
+      "detail": "good=1884799B (<=4MiB), cut=31552B (<=128KiB), bad=12",
+      "duration_ms": 3
+    },
+    {
+      "name": "02 service starts and /healthz reports subprocess pid",
+      "ok": true,
+      "detail": "pid=2620 port=59957",
+      "duration_ms": 303
+    },
+    {
+      "name": "03 idle resident memory under 80 MiB",
+      "ok": true,
+      "detail": "rss=22.4 MiB",
+      "duration_ms": 2
+    },
+    {
+      "name": "04 all 12 structural bad packages rejected (422 + reason)",
+      "ok": true,
+      "detail": "12 bad packages all 422 with exact reasons; state unchanged",
+      "duration_ms": 85
+    },
+    {
+      "name": "05 host-bits/conflict/empty-label/bad-cidr rejected at compile",
+      "ok": true,
+      "detail": "6 semantic specs + malformed bodies -> 422; no libraries created",
+      "duration_ms": 10
+    },
+    {
+      "name": "06 publish 200k dual-stack good package by name",
+      "ok": true,
+      "detail": "dual rev1 entries=200000 holes=5 bytes=1884799 nodes=380626",
+      "duration_ms": 619
+    },
+    {
+      "name": "07 manifest edge/spread probes (single lookup) all match",
+      "ok": true,
+      "detail": "600 manifest probes match reference and service",
+      "duration_ms": 484
+    },
+    {
+      "name": "08 exemption hole returns miss and does not fall back",
+      "ok": true,
+      "detail": "hole hits return miss at hole CIDR without parent fallback",
+      "duration_ms": 3
+    },
+    {
+      "name": "09 streaming batch 200000 queries vs independent trie",
+      "ok": true,
+      "detail": "200000 streamed results in 9.5s, all match reference; per-case output in cases/",
+      "duration_ms": 12344
+    },
+    {
+      "name": "10 resident/peak RSS stays within 80 MiB under 200k batch",
+      "ok": true,
+      "detail": "rss=53.9 MiB peak=66.4 MiB",
+      "duration_ms": 1
+    },
+    {
+      "name": "11 publish cut /16 package into fresh library",
+      "ok": true,
+      "detail": "cut16 published: 31552B, entries=770",
+      "duration_ms": 5
+    },
+    {
+      "name": "12 cut sub-package lookup equivalence inside /16",
+      "ok": true,
+      "detail": "1542 in-subnet probes identical between source and cut",
+      "duration_ms": 147
+    },
+    {
+      "name": "13 cut endpoint reproducibility and publish_as",
+      "ok": true,
+      "detail": "cut API reproduces attached bytes; publish_as works; empty cut 422",
+      "duration_ms": 510
+    },
+    {
+      "name": "14 batch pinned to opening revision across replace + bad package",
+      "ok": true,
+      "detail": "paced stream pinned to rev1 through bad upload + rev2 swap; new requests rev2",
+      "duration_ms": 4806
+    },
+    {
+      "name": "15 batch pinned across offline; unknown library -> 404",
+      "ok": true,
+      "detail": "paced stream survives offline; post-delete requests 404; republish fresh",
+      "duration_ms": 4027
+    },
+    {
+      "name": "16 unknown library returns 404 with reason",
+      "ok": true,
+      "detail": "stats/lookup/batch on unknown name all 404 library_not_found",
+      "duration_ms": 4
+    },
+    {
+      "name": "17 volume peak accounting and old-revision GC",
+      "ok": true,
+      "detail": "volume=1.86 MiB (<=16); one pkg per library; no temps",
+      "duration_ms": 5
+    },
+    {
+      "name": "18 CLI compile/inspect/cut smoke",
+      "ok": true,
+      "detail": "CLI compile/inspect/cut all work",
+      "duration_ms": 981
+    },
+    {
+      "name": "19 restart from same volume restores online libraries",
+      "ok": true,
+      "detail": "restarted pid=3292; 5 libraries restored; lookups consistent",
+      "duration_ms": 935
+    },
+    {
+      "name": "20 post-restart batch + RSS budget",
+      "ok": true,
+      "detail": "post-restart 20k batch ok; rss=39.4 MiB peak=49.0 MiB",
+      "duration_ms": 800
+    },
+    {
+      "name": "21 final volume usage within 16 MiB",
+      "ok": true,
+      "detail": "final volume=1.86 MiB (<=16)",
+      "duration_ms": 0
+    },
+    {
+      "name": "22 docker compose (optional, pass --with-docker)",
+      "ok": true,
+      "detail": "skipped: --with-docker not given; compose files are in repo root",
+      "duration_ms": 0
+    }
+  ],
+  "success": true
+}

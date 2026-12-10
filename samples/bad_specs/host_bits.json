@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {
+      "cidr": "10.0.0.1/8",
+      "label": "host-bit"
+    }
+  ]
+}

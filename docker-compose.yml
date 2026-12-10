@@ -1,0 +1,42 @@
+# Ownet dual-stack IP ownership service.
+#
+#   docker compose up --build -d
+#   curl http://127.0.0.1:8080/healthz
+#
+# Host port can be overridden: OWNET_PORT=18080 docker compose up --build -d
+# The database volume persists published libraries across container restarts
+# and `docker compose down` (use `down -v` to erase the volume).
+services:
+  ownet:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ownet-ipdb:1.0.0
+    container_name: ownet-ipdb
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${OWNET_PORT:-8080}:8080"
+    environment:
+      OWNET_HOST: "0.0.0.0"
+      OWNET_PORT: "8080"
+      OWNET_DATA_DIR: "/data"
+      PYTHONUNBUFFERED: "1"
+      MALLOC_ARENA_MAX: "2"
+    volumes:
+      - ownet-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2); sys.exit(0 if r.status == 200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      start_period: 5s
+      retries: 12
+    # The implementation is measured by scripts/selfcheck.py to stay inside
+    # the 80 MiB resident budget (observed peak ~55-66 MiB on CPython 3.11).
+    # Uncomment to enforce the cap at the cgroup level:
+    # mem_limit: 80m
+    # memswap_limit: 80m
+
+volumes:
+  ownet-data:
+    name: ownet-ipdb-data

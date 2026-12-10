@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local runtime data (the Docker volume is named ownet-ipdb-data)
+ownet-data/
+data/
+.runtime/
+
+# Logs / scratch
+*.log
+/tmp/
+
+# Keep generated samples and verification reports tracked as deliverables.

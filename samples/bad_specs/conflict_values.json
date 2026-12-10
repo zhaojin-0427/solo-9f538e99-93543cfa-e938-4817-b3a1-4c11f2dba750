@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "cidr": "10.0.0.0/8",
+      "label": "First"
+    },
+    {
+      "cidr": "10.0.0.0/8",
+      "label": "Second"
+    }
+  ]
+}

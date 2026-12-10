@@ -1,0 +1,28 @@
+{
+  "specs": [
+    {
+      "file": "bad_specs/host_bits.json",
+      "expected_reason": "host_bits_set"
+    },
+    {
+      "file": "bad_specs/conflict_values.json",
+      "expected_reason": "conflicting_values"
+    },
+    {
+      "file": "bad_specs/label_and_hole.json",
+      "expected_reason": "conflicting_values"
+    },
+    {
+      "file": "bad_specs/empty_label.json",
+      "expected_reason": "empty_label"
+    },
+    {
+      "file": "bad_specs/bad_cidr.json",
+      "expected_reason": "bad_cidr"
+    },
+    {
+      "file": "bad_specs/bad_ip_family.json",
+      "expected_reason": "bad_cidr"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "packages": [
+    {
+      "file": "bad/bad_magic.ownpkg",
+      "bytes": 1032,
+      "expected_reason": "bad_magic",
+      "sha256": "74077510058431e74e61ef1574a7d9e6979edf58a53606a72781b835651a36a5"
+    },
+    {
+      "file": "bad/bad_truncated.ownpkg",
+      "bytes": 1020,
+      "expected_reason": "truncated",
+      "sha256": "ac664beb9dfd2cc7319aee382673284b465b52b865a90bf07f3f86d4c020be3e"
+    },
+    {
+      "file": "bad/bad_trailing_bytes.ownpkg",
+      "bytes": 1039,
+      "expected_reason": "trailing_bytes",
+      "sha256": "960870d161f7c6f86d680464b9f57677cdb824b17434620c293943a2ef43a94e"
+    },
+    {
+      "file": "bad/bad_checksum.ownpkg",
+      "bytes": 1032,
+      "expected_reason": "checksum_mismatch",
+      "sha256": "f4c27de43cf77212eb59f547a6dee95188a26b3c56a21422e766135f1865ea81"
+    },
+    {
+      "file": "bad/bad_out_of_bounds.ownpkg",
+      "bytes": 84,
+      "expected_reason": "out_of_bounds",
+      "sha256": "7509b269cb05e6e156594dd586309c2c9e0c5eb05e22b1ab6d64ceedd87df355"
+    },
+    {
+      "file": "bad/bad_cycle.ownpkg",
+      "bytes": 100,
+      "expected_reason": "cycle",
+      "sha256": "32e8e0e8b0a8dd3314e9cbb193cc271789ef9630b9a898e888f508f000e30142"
+    },
+    {
+      "file": "bad/bad_self_cycle.ownpkg",
+      "bytes": 84,
+      "expected_reason": "cycle",
+      "sha256": "d3f603062157b36759bcfe4b442f6a2879a2f70e43317528fcdb589b77ca8bec"
+    },
+    {
+      "file": "bad/bad_depth_v4.ownpkg",
+      "bytes": 620,
+      "expected_reason": "depth_exceeded",
+      "sha256": "6db3956653d5828ce170be640655cbe830585f334f299e0dbc9258fedab6d513"
+    },
+    {
+      "file": "bad/bad_depth_v6.ownpkg",
+      "bytes": 2156,
+      "expected_reason": "depth_exceeded",
+      "sha256": "0897cd493732e338affc042272feca5adb20f0223b1581de2a0237deda875198"
+    },
+    {
+      "file": "bad/bad_utf8.ownpkg",
+      "bytes": 90,
+      "expected_reason": "bad_utf8",
+      "sha256": "514333df7507b4911af16e0c887bd4e6bf696c3b95668fc6e4b9b0c0122c4014"
+    },
+    {
+      "file": "bad/bad_compression.ownpkg",
+      "bytes": 93,
+      "expected_reason": "bad_compression",
+      "sha256": "bfd4c2bbef3002b2457a821961049a3e71a46ab66ccdc329689b745a9684cca2"
+    },
+    {
+      "file": "bad/bad_decompress_limit.ownpkg",
+      "bytes": 20461,
+      "expected_reason": "decompression_limit",
+      "sha256": "a52864bc535f9bb5564e43ee5054fd09e56d75b614c368177dbaa309b85c1f6a"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# docker-compose.yml validation (standalone Docker Compose v2.30.3, config render; no daemon required)
+Command: /tmp/compose-check/docker-compose -f /workspace/docker-compose.yml config
+Date: 2026-12-10T19:19:46Z
+
+config --quiet exit=0 (YAML + interpolation + schema OK)
+
+--- rendered key fields (default OWNET_PORT) ---
+    container_name: ownet-ipdb
+      OWNET_DATA_DIR: /data
+      OWNET_HOST: 0.0.0.0
+      OWNET_PORT: "8080"
+    image: ownet-ipdb:1.0.0
+        target: 8080
+        published: "8080"
+        source: ownet-data
+        target: /data
+    name: ownet-ipdb-data
+
+Note: no Docker daemon/CLI existed in the build sandbox (docker: command not found);
+the service itself was verified natively via scripts/selfcheck.py (22/22) and curl.

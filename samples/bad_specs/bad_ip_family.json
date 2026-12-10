@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {
+      "cidr": "not-a-cidr",
+      "label": "x"
+    }
+  ]
+}

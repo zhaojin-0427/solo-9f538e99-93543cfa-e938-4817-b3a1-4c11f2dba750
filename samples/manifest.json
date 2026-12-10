@@ -1,0 +1,40 @@
+{
+  "format": "OWNETPK1",
+  "generated_by": "ownet.fixtures",
+  "good_package_limit": "4 MiB",
+  "cut_package_limit": "128 KiB for the /16 sample",
+  "good": {
+    "path": "good/good_dual_stack_200k.ownpkg",
+    "bytes": 1884799,
+    "entries": 200000,
+    "sha256": "0001ab53b17ff9727ebc3ad634ace4891fda35d01694f095da71d0e41223f37f"
+  },
+  "bad_packages": [
+    "bad/bad_magic.ownpkg",
+    "bad/bad_truncated.ownpkg",
+    "bad/bad_trailing_bytes.ownpkg",
+    "bad/bad_checksum.ownpkg",
+    "bad/bad_out_of_bounds.ownpkg",
+    "bad/bad_cycle.ownpkg",
+    "bad/bad_self_cycle.ownpkg",
+    "bad/bad_depth_v4.ownpkg",
+    "bad/bad_depth_v6.ownpkg",
+    "bad/bad_utf8.ownpkg",
+    "bad/bad_compression.ownpkg",
+    "bad/bad_decompress_limit.ownpkg"
+  ],
+  "bad_specs": [
+    "bad_specs/host_bits.json",
+    "bad_specs/conflict_values.json",
+    "bad_specs/label_and_hole.json",
+    "bad_specs/empty_label.json",
+    "bad_specs/bad_cidr.json",
+    "bad_specs/bad_ip_family.json"
+  ],
+  "cut": {
+    "path": "cut/cut_10_42_0_0_16.ownpkg",
+    "bytes": 31552,
+    "cidr": "10.42.0.0/16"
+  },
+  "selfcheck": "python3 scripts/selfcheck.py --output-dir /tmp/solo-check.XXXX"
+}
